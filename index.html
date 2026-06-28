@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+overflow-x:hidden;
+text-align:center;
+color:white;
+
+}
+
+/* Bintang */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/YKY28eT.png");
+animation:move 60s linear infinite;
+opacity:.4;
+z-index:-2;
+}
+
+@keyframes move{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+/* Gift */
+
+#giftPage{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+}
+
+.gift{
+
+font-size:130px;
+cursor:pointer;
+transition:.5s;
+
+}
+
+.gift:hover{
+
+transform:scale(1.2) rotate(10deg);
+
+}
+
+.click{
+
+font-size:20px;
+margin-top:20px;
+
+animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+50%{opacity:.3;}
+
+}
+
+/* Content */
+
+#content{
+
+display:none;
+padding:30px;
+
+}
+
+h1{
+
+font-size:50px;
+margin-top:20px;
+
+animation:fade 2s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(-40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.message{
+
+max-width:800px;
+margin:auto;
+font-size:20px;
+line-height:1.8;
+margin-top:25px;
+
+}
+
+/* Gallery */
+
+.gallery{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:50px;
+
+}
+
+.gallery img{
+
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+transition:.5s;
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+}
+
+footer{
+
+margin:60px;
+font-size:18px;
+
+}
+
+button{
+
+margin-top:25px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4081;
+cursor:pointer;
+
+}
+
+canvas{
+
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div id="giftPage">
+
+<div class="gift" onclick="openGift()">
+
+🎁
+
+</div>
+
+<div class="click">
+
+Klik Hadiahnya ❤️
+
+</div>
+
+</div>
+
+<div id="content">
+
+<h1>
+
+🎂 Selamat Ulang Tahun 🎂
+
+</h1>
+
+<p class="message">
+
+
+Selamat ulang tahun sayang Hari ini adalah hari yang sangat spesial.
+
+Semoga setiap doa yang kamu panjatkan dikabulkan Tuhan.
+
+Semoga selalu diberikan kesehatan,
+
+kebahagiaan,
+
+umur panjang,
+
+kesuksesan,
+
+dan dikelilingi oleh orang-orang yang mencintaimu.
+
+<br><br>
+
+Terima kasih sudah hadir dalam hidupku.
+
+Semoga senyummu tidak pernah hilang.
+
+Happy Birthday ❤️
+
+</p>
+
+<button onclick="document.getElementById('music').play()">
+
+▶ Putar Musik
+
+</button>
+
+<h2 style="margin-top:60px;">📸 Galeri</h2>
+
+<div class="gallery">
+
+<img src="1.jpeg">
+
+<img src="2.jpeg">
+
+<img src="3.jpeg">
+
+<img src="4.jpeg">
+
+<img src="5.jpeg">
+
+<img src="6.jpeg">
+
+</div>
+
+<footer>
+
+Made with ❤️
+
+</footer>
+
+</div>
+
+<audio id="music" loop>
+
+<source src="hbd.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+function openGift(){
+
+document.getElementById("giftPage").style.display="none";
+
+document.getElementById("content").style.display="block";
+
+confetti();
+
+document.getElementById("music").play();
+
+}
+
+function confetti(){
+
+for(let i=0;i<200;i++){
+
+let conf=document.createElement("div");
+
+conf.innerHTML="🎉";
+
+conf.style.position="fixed";
+
+conf.style.left=Math.random()*100+"%";
+
+conf.style.top="-20px";
+
+conf.style.fontSize=(Math.random()*25+15)+"px";
+
+document.body.appendChild(conf);
+
+let fall=Math.random()*4+4;
+
+conf.animate([
+
+{transform:"translateY(0px)"},
+
+{transform:"translateY(110vh) rotate(720deg)"}
+
+],{
+
+duration:fall*1000,
+
+iterations:1
+
+});
+
+setTimeout(()=>conf.remove(),fall*1000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
